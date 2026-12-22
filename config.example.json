@@ -1,0 +1,29 @@
+{
+  "$schema": "./config.schema.json",
+  "version": 1,
+  "liveEnabled": false,
+  "mode": "observe",
+  "executionEnabled": false,
+  "enableWorkspaceWrite": false,
+  "enableFullAccess": false,
+  "fullAccessSeconds": 120,
+  "allowedUserIds": [],
+  "allowedChatIds": [],
+  "projects": [
+    {
+      "id": "demo",
+      "root": "C:\\Projects\\Demo",
+      "maxPermission": "read-only"
+    }
+  ],
+  "fileTransfers": {
+    "enabled": false,
+    "uploadProjectIds": [],
+    "maxBytes": 4194304
+  },
+  "codexExecutable": "C:\\Tools\\codex.exe",
+  "personalFullAccess": false,
+  "persistPermissionsOnRestart": false,
+  "desktopAutomation": false,
+  "trustedRoots": []
+}

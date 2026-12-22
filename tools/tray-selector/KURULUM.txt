@@ -1,0 +1,33 @@
+CODEX BRIDGE SECICI - WINDOWS 10 / AUTOHOTKEY V2
+================================================
+
+1) Codex_Bridge_Secici.ahk dosyasını kalıcı bir klasöre taşı.
+   Örn. C:\Users\<Windows Kullanıcısı>\Documents\CodexBridgeSecici\
+2) AutoHotkey v2 yüklüyse dosyaya çift tıkla.
+3) Görev çubuğundaki ^ (gizli simgeler) alanında AHK simgesini bul.
+4) Sağ tık menüsünden:
+   - Bridge'i Başlat: mevcut Bridge yönetim betiğinin Start eylemini çağırır.
+   - Bridge'i Durdur: mevcut Bridge yönetim betiğinin Stop eylemini çağırır.
+   - Bridge'i Yeniden Başlat: Stop isteği gönderir. Bridge ve supervisor durduğunda
+     ve zamanlanmış görev Ready durumuna geçtiğinde Start isteği gönderir.
+   - Durumu Yenile: kurulu Get-BridgeStatus.ps1 ile süreç kimliğini doğrular.
+   - Bridge Klasörünü Aç: yerel kurulum dizini.
+   - Windows Başlangıç Görevleri: Task Scheduler'ı açar.
+   - Seçici Windows ile açılsın: yalnızca BU AHK menüsünü Windows oturum açılışına ekler/çıkarır.
+   - Çıkış (sadece seçici): Bridge'i durdurmaz.
+
+ÖNEMLİ AYRIMLAR
+- Windows açıldığında Bridge'in otomatik açılmasını Task Scheduler yönetiyor;
+  bu AHK menüsünün kendi otomatik başlatma kutusu Bridge'in o ayarını DEĞİŞTİRMEZ.
+- Stop yaptıktan sonra bir sonraki Windows oturum açılışında Bridge mevcut
+  otomatik başlangıç ayarı nedeniyle yeniden başlayabilir.
+- Bridge'i durdurmadan önce Telegram'daki /status ile aktif görevin olmadığını kontrol et.
+- AHK yönetim betiklerini doğrulanmış kurulu dizinden çağırır:
+  %LOCALAPPDATA%\CodexTelegramBridge\app\scripts\Set-BridgeAutostart.ps1
+- Başka programları kapatmaz; token, kayıt, sohbet veya dosya silmez.
+- Durum için kurulu Get-BridgeStatus.ps1 kullanılır. Eski veya doğrulanamayan
+  süreç kaydı BELİRSİZ gösterilir. Telegram bağlantısı için /health veya /status kullan.
+- AutoHotkey v2 ile sözdizimi, çalışan Bridge'in durum sorgusu ve yeniden
+  başlatma önkoşulları kontrol edildi. Canlı Start/Stop ile Bridge kesintisi yapılmadı.
+
+Not: Bu seçici AutoHotkey v2 gerektirir; AutoHotkey v1 ile çalışmaz.

@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Private Codex Telegram Bridge configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "liveEnabled",
+    "mode",
+    "allowedUserIds",
+    "allowedChatIds",
+    "projects",
+    "codexExecutable"
+  ],
+  "properties": {
+    "protectText": {
+      "type": "boolean",
+      "default": true,
+      "description": "Protect new bot text messages. False permits copying in the authorized private chat."
+    },
+    "$schema": {
+      "const": "./config.schema.json"
+    },
+    "version": {
+      "const": 1
+    },
+    "liveEnabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "mode": {
+      "enum": [
+        "observe",
+        "read-only"
+      ],
+      "default": "observe"
+    },
+    "enableWorkspaceWrite": {
+      "type": "boolean",
+      "default": false
+    },
+    "executionEnabled": {
+      "type": "boolean",
+      "description": "Local safety gate: false forces Observe and blocks every model turn, including confirmed Full Access."
+    },
+    "enableFullAccess": {
+      "type": "boolean",
+      "default": false
+    },
+    "fullAccessSeconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 120,
+      "default": 120
+    },
+    "fileTransfers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "uploadProjectIds"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "uploadProjectIds": {
+          "type": "array",
+          "maxItems": 20,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "maxBytes": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 4194304
+        }
+      }
+    },
+    "allowedUserIds": {
+      "$ref": "#/$defs/ids"
+    },
+    "allowedChatIds": {
+      "$ref": "#/$defs/ids"
+    },
+    "projects": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "root"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,32}$"
+          },
+          "root": {
+            "type": "string",
+            "description": "Absolute existing Windows project directory; no UNC, drive root or .codex path."
+          },
+          "maxPermission": {
+            "enum": [
+              "read-only",
+              "workspace-write",
+              "full-access"
+            ],
+            "description": "Project capability ceiling. New admissions are read-only. Omitted preserves legacy project capabilities; global gates still apply."
+          }
+        }
+      }
+    },
+    "codexExecutable": {
+      "type": "string",
+      "description": "Absolute native .exe path. Shell wrappers are rejected."
+    },
+    "personalFullAccess": {
+      "type": "boolean",
+      "default": false
+    },
+    "persistPermissionsOnRestart": {
+      "type": "boolean",
+      "default": false
+    },
+    "desktopAutomation": {
+      "type": "boolean",
+      "default": false
+    },
+    "trustedRoots": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "root"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,32}$"
+          },
+          "root": {
+            "type": "string",
+            "description": "Absolute existing Windows project directory; no UNC, drive root or .codex path."
+          },
+          "maxPermission": {
+            "enum": [
+              "read-only",
+              "workspace-write",
+              "full-access"
+            ],
+            "description": "Project capability ceiling. New admissions are read-only. Omitted preserves legacy project capabilities; global gates still apply."
+          }
+        }
+      },
+      "description": "Explicit personal directory roots; existing and future descendant chats are admitted. Do not authorize a mixed workspace parent."
+    }
+  },
+  "$defs": {
+    "ids": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[1-9][0-9]{0,15}$",
+        "description": "Positive decimal ID within JavaScript safe-integer range."
+      }
+    }
+  }
+}
